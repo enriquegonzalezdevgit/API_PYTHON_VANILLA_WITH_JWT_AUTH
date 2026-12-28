@@ -1,27 +1,31 @@
 from abc import ABC, abstractmethod
+from typing import List, Optional
+
 from domain.user import User
 
+
 class UserRepository(ABC):
-    @abstractmethod
-    def get_all(self):
-        pass
 
     @abstractmethod
-    def get_by_id(self, user_id):
-        pass
+    def get_all(self) -> List[User]:
+        ...
 
     @abstractmethod
-    def create(self, user_data):
-        pass
+    def get_by_id(self, user_id: int) -> Optional[User]:
+        ...
 
     @abstractmethod
-    def update(self, user_id, user_data):
-        pass
+    def get_by_email(self, email: str) -> Optional[User]:
+        ...
 
     @abstractmethod
-    def delete(self, user_id):
-        pass
+    def create(self, data: dict) -> User:
+        ...
 
     @abstractmethod
-    def get_user_by_email(self, username):
-        pass
+    def update(self, user_id: int, data: dict) -> Optional[User]:
+        ...
+
+    @abstractmethod
+    def delete(self, user_id: int) -> bool:
+        ...
